@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>点击小球小游戏</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #1e3c72, #2a5298);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+    #scoreBoard {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+      z-index: 10;
+    }
+    .ball {
+      position: absolute;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="scoreBoard">得分: 0</div>
+  
+  <!-- 游戏脚本 -->
+  <script>
+    let score = 0;
+    const scoreBoard = document.getElementById("scoreBoard");
+
+    function createBall() {
+      const ball = document.createElement("div");
+      const size = Math.random() * 40 + 20; // 随机大小 20~60px
+      ball.className = "ball";
+      ball.style.width = size + "px";
+      ball.style.height = size + "px";
+      ball.style.left = Math.random() * (window.innerWidth - size) + "px";
+      ball.style.top = "-60px";
+      ball.style.background = `hsl(${Math.random()*360}, 70%, 50%)`;
+      document.body.appendChild(ball);
+
+      let fallSpeed = Math.random() * 2 + 1;
+      const fallInterval = setInterval(() => {
+        let currentTop = parseFloat(ball.style.top);
+        if (currentTop > window.innerHeight) {
+          ball.remove();
+          clearInterval(fallInterval);
+        } else {
+          ball.style.top = currentTop + fallSpeed + "px";
+        }
+      }, 20);
+
+      ball.onclick = () => {
+        score++;
+        scoreBoard.textContent = "得分: " + score;
+        ball.remove();
+        clearInterval(fallInterval);
+      };
+    }
+
+    // 每隔1秒生成一个小球
+    setInterval(createBall, 1000);
+  </script>
+
+  <!-- 插入广告 SDK -->
+  <script src='//libtl.com/sdk.js' data-zone='9813608' data-sdk='show_9813608'></script>
+  
+  <!-- 弹窗广告逻辑 -->
+  <script>
+  // In-App Interstitial
+  show_9813608({
+    type: 'inApp',
+    inAppSettings: {
+      frequency: 2,
+      capping: 0.1,
+      interval: 30,
+      timeout: 5,
+      everyPage: false
+    }
+  });
+  </script>
+</body>
+</html>
